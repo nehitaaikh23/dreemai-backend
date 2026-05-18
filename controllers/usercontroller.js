@@ -1,5 +1,15 @@
 import sql from "../configs/db.js";
 
+export const getUserPlan = async (req,res) => {
+    try {
+        const {userId, has} = await req.auth();
+        const hasPremiumPlan = await has({plan: 'premium'})
+        res.json({success: true, plan: hasPremiumPlan ? 'Premium' : 'Free'})
+    } catch (error) {
+        res.json({success: false, error: error.message})
+    }
+}
+
 
 export const getUserCreations = async (req, res) => {
     try {
